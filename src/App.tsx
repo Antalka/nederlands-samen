@@ -252,15 +252,15 @@ export default function App() {
           <GroupGame nickname={progress.name} onExit={() => setPage('home')} />
         )}
         <div className="mobile-nav">
-          <button onClick={() => setPage('home')}>
+          <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>
             <HomeIcon size={19} />
             Acasă
           </button>
-          <button onClick={() => start('mixed')}>
+          <button className={page === 'practice' ? 'active' : ''} onClick={() => start('mixed')}>
             <BookOpen size={19} />
             Exersează
           </button>
-          <button onClick={() => setPage('group')}>
+          <button className={page === 'group' ? 'active' : ''} onClick={() => setPage('group')}>
             <Users size={19} />
             Grup
           </button>

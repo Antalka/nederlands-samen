@@ -1,0 +1,25 @@
+:root { color-scheme:dark; --bg:#10142b; --surface:#1d2442; --border:#394365; --text:#f4f3ff; --muted:#b9c1df; --accent:#b4a1ff; --gold:#ffd479; color:var(--text); background:var(--bg); }
+body { background:radial-gradient(ellipse at top right,#30254f 0%,transparent 55%),var(--bg); min-height:100vh; }
+button { color:inherit; }
+button:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+.sidebar,.topbar,.mobile-nav { background:#151b34; border-color:var(--border); color:var(--text); }
+.sidebar nav button,.mobile-nav button,.sidebar-bottom button { color:var(--muted); }
+.sidebar nav button.active,.mobile-nav button.active { background:#35305c; color:#e4d9ff; border-radius:12px; }
+.brand small,.sidebar-bottom small,.nav-label,.footerline,.stats span,.mode-card p,.topic-card small,.group-banner p,.welcome-card p,.welcome-card small,.smallnote,.qmeta,.group-next small { color:var(--muted); }
+.eyebrow,.back,.mode-card > span,.topic-card svg { color:var(--accent); }
+.panel,.stats > div,.mode-card,.topic-card,.group-banner,.welcome-card { background:var(--surface); border-color:var(--border); color:var(--text); box-shadow:0 12px 30px #080c2026; }
+.stats strong { color:var(--gold); }
+.user-chip,.ghost,.soft-tag,.pill,.topic-card .topic-count,.topic-emoji { background:#33375b; color:#e0d9ff; }
+.primary { background:#7861df; color:white; }
+.primary:hover { background:#6850ce; }
+.options button,.answer,.welcome input,.group-box select,.group-box input:not(.answer) { background:#131a32; color:var(--text); border-color:var(--border); }
+.options button.selected { background:#37305f; border-color:var(--accent); }
+.group-players li,.sidebar-bottom { border-color:var(--border); }
+.progressbar { background:#343d5e; }
+.welcome { background:radial-gradient(ellipse at top,#39305e,var(--bg) 70%); }
+.feedback,.hint { color:#25213c; }
+.feedback.correct { color:#18583d; }.feedback.spelling { color:#674610; }.feedback.partial { color:#693c20; }
+.actions { flex-wrap:wrap; }.practice-top { flex-wrap:wrap; gap:12px; }.topic-card { min-width:0; }.topic-card div { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:700px){ .mobile-nav button{padding:7px 10px;} .topbar{gap:10px;} .user-chip{max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .stats > div{min-width:0;} .group-room-header{flex-wrap:wrap;} }
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;} }
+.sidebar nav button:hover { background:#35305c; color:#e4d9ff; }

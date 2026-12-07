@@ -1,0 +1,88 @@
+.mobile-nav {
+  display: none;
+}
+@media (max-width: 900px) {
+  .sidebar {
+    width: 215px;
+  }
+  .mode-grid {
+    gap: 10px;
+  }
+  .mode-card {
+    padding: 17px;
+  }
+}
+@media (max-width: 700px) {
+  .sidebar {
+    display: none;
+  }
+  .topbar {
+    height: 58px;
+    padding: 0 20px;
+  }
+  .page {
+    padding: 24px 17px 100px;
+  }
+  .stats {
+    gap: 8px;
+  }
+  .stats > div {
+    padding: 13px 10px;
+  }
+  .stats strong {
+    font-size: 22px;
+  }
+  .stats span {
+    font-size: 10px;
+  }
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+  .mode-card p {
+    min-height: 0;
+  }
+  .topics-grid {
+    grid-template-columns: 1fr;
+  }
+  .group-banner {
+    flex-wrap: wrap;
+  }
+  .group-banner .btn {
+    width: 100%;
+  }
+  .mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    box-shadow: 0 -3px 20px #4e40801c;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 8px max(10px, env(safe-area-inset-bottom));
+    z-index: 10;
+  }
+  .mobile-nav button {
+    border: 0;
+    background: transparent;
+    color: #7165a5;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .question {
+    padding: 22px 18px;
+  }
+  .question h2 {
+    margin: 25px 0;
+  }
+  .actions .btn {
+    padding: 12px;
+  }
+  .welcome-card {
+    padding: 25px;
+  }
+}
+
+/* Supabase question counts on topic cards */

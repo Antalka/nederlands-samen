@@ -1,0 +1,139 @@
+.back {
+  border: 0;
+  background: none;
+  color: #7568c6;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.practice-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 28px 0 12px;
+}
+.practice-top h1 {
+  margin: 8px 0;
+}
+.progressbar {
+  height: 9px;
+  background: #eae5fc;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.progressbar span {
+  display: block;
+  background: #7565df;
+  height: 100%;
+  transition: width 0.3s;
+}
+.panel {
+  background: white;
+  border: 1px solid #ede9f8;
+  border-radius: 22px;
+  padding: 30px;
+}
+.question {
+  max-width: 800px;
+  margin: auto;
+}
+.qmeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #a09ab0;
+  font-size: 12px;
+}
+.question h2 {
+  font-size: clamp(21px, 3vw, 30px);
+  line-height: 1.45;
+  margin: 30px 0;
+}
+.options {
+  display: grid;
+  gap: 11px;
+}
+.options button {
+  padding: 17px 20px;
+  border-radius: 12px;
+  border: 1px solid #e7e3f1;
+  background: #fff;
+  text-align: left;
+  color: #4c4667;
+}
+.options button.selected {
+  border: 2px solid #7a69dd;
+  background: #f3efff;
+}
+.answer,
+.welcome input {
+  border: 1px solid #ded8f0;
+  border-radius: 12px;
+  width: 100%;
+  padding: 16px;
+  outline: none;
+}
+.answer:focus,
+.welcome input:focus {
+  border-color: #7768dd;
+  box-shadow: 0 0 0 3px #7666dc22;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+}
+.hint,
+.feedback {
+  padding: 17px;
+  border-radius: 13px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.hint {
+  display: flex;
+  gap: 10px;
+  background: #fff9e8;
+  color: #8d6a28;
+}
+.feedback {
+  background: #f3f0ff;
+  color: #5d4bb3;
+}
+.feedback.correct {
+  background: #e9f8f0;
+  color: #257d5b;
+}
+.feedback.spelling {
+  background: #fff6df;
+  color: #956c23;
+}
+.feedback.partial {
+  background: #fff0e7;
+  color: #965d35;
+}
+.feedback p {
+  margin: 9px 0 0;
+}
+.smallnote {
+  font-size: 12px;
+  color: #a49eb3;
+  text-align: center;
+}
+.group-coming {
+  text-align: center;
+  max-width: 650px;
+  margin: 55px auto;
+  padding: 55px 35px;
+}
+.group-coming .huge {
+  font-size: 65px;
+}
+.group-coming p {
+  line-height: 1.8;
+  color: #8b849c;
+}

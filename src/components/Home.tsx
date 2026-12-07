@@ -1,3 +1,4 @@
+import { Hero } from '../features/dashboard/Hero';
 import {
   ArrowRight,
   BookOpen,
@@ -67,15 +68,7 @@ export function Home({ progress, onStart, onGroup, topicCounts }: Props) {
   const points = progress.attempts.reduce((n, a) => n + a.score, 0);
   return (
     <main className="page">
-      <div className="hero">
-        <span className="eyebrow">🇳🇱 ÎNVĂȚĂM ÎMPREUNĂ</span>
-        <h1>Bună, {progress.name}! 👋</h1>
-        <p>Un pas mic în fiecare zi te duce mai aproape de olandeză. Ești gata să exersezi?</p>
-        <button className="btn primary" onClick={() => onStart('mixed')}>
-          Începe exercițiile <ArrowRight size={18} />
-        </button>
-        <div className="hero-emoji">🌷</div>
-      </div>
+      <Hero name={progress.name} onStart={() => onStart('mixed')} />
       <div className="stats">
         <div>
           <strong>{progress.attempts.length}</strong>
@@ -161,12 +154,12 @@ export function Home({ progress, onStart, onGroup, topicCounts }: Props) {
         </div>
         <div>
           <h3>
-            Învățăm împreună! <span className="soon">Binnenkort beschikbaar</span>
+            Învățăm împreună!
           </h3>
-          <p>În curând: camere de joc, provocări și clasament live.</p>
+          <p>Creează o cameră sau alătură-te colegilor.</p>
         </div>
         <button className="btn ghost" onClick={onGroup}>
-          Detalii <ArrowRight size={16} />
+          Joacă <ArrowRight size={16} />
         </button>
       </div>
       <p className="footerline">

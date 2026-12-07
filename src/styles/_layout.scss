@@ -1,0 +1,138 @@
+h2 {
+  font-size: 25px;
+}
+.shell {
+  min-height: 100vh;
+  display: flex;
+}
+.sidebar {
+  width: 258px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid #eeeafa;
+  display: flex;
+  flex-direction: column;
+  padding: 29px 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0 6px 58px;
+}
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #6556d9;
+  color: white;
+  font-family: Outfit;
+  font-size: 19px;
+  font-weight: 800;
+  position: relative;
+}
+.brand-icon span {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  font-size: 10px;
+  color: #f9d58d;
+}
+.brand strong {
+  font-size: 14px;
+}
+.brand small,
+.sidebar-bottom small {
+  display: block;
+  color: #9795a9;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.nav-label,
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  color: #8979e9;
+}
+.nav-label {
+  padding: 0 15px 14px;
+  color: #aaa6bc;
+}
+.sidebar nav {
+  display: grid;
+  gap: 8px;
+}
+.sidebar nav button {
+  border: 0;
+  background: transparent;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  color: #78758d;
+  font-weight: 700;
+  text-align: left;
+}
+.sidebar nav button.active,
+.sidebar nav button:hover {
+  background: #f0edff;
+  color: #5f50cc;
+}
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #f0edfa;
+  padding: 18px 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.sidebar-bottom button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: #8479b8;
+}
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: #f1ecff;
+  color: #6b5de0;
+  display: grid;
+  place-items: center;
+}
+.main-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.topbar {
+  height: 76px;
+  border-bottom: 1px solid #efedf7;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  color: #6d668c;
+  font-size: 13px;
+  font-weight: 700;
+}
+.user-chip {
+  padding: 10px 14px;
+  background: #f6f3ff;
+  border-radius: 30px;
+}
+.page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 36px 5% 75px;
+}
