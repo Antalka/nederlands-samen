@@ -1,0 +1,9 @@
+.hero { display:grid; grid-template-columns: 1.15fr 1fr; align-items:center; min-height:340px; border:1px solid var(--border); border-radius:28px; overflow:hidden; background: radial-gradient(ellipse at 75% 35%, #55418b 0%, transparent 65%), linear-gradient(135deg,#20264d,#161b36); position:relative; isolation:isolate; }
+.hero::before { content:''; position:absolute; inset:0; z-index:-1; background: var(--hero-art, none) center/cover no-repeat; opacity:.42; }
+.copy { padding:clamp(22px,4vw,48px); min-width:0; overflow-wrap:anywhere; }
+.copy p { color:var(--muted); line-height:1.7; max-width:32ch; }
+.copy :global(.eyebrow) { display:flex; align-items:center; gap:7px; }
+.stage { min-height:280px; display:grid; place-items:center; padding:16px; }
+.stage img { width:100%; max-height:340px; object-fit:contain; filter:drop-shadow(0 18px 22px #090b2280); }
+.placeholder { display:grid; justify-items:center; gap:15px; color:var(--muted); text-align:center; }
+@media(max-width:700px){ .hero{grid-template-columns:1fr;} .stage{min-height:180px; grid-row:1;} .stage img{max-height:250px;} }

@@ -1,0 +1,22 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 19px;
+  font-weight: 800;
+}
+.primary {
+  background: #6858db;
+  color: white;
+  box-shadow: 0 6px 14px #6d5bdc30;
+}
+.primary:hover {
+  background: #5543ca;
+}
+.ghost {
+  background: #f2efff;
+  color: #6454ca;
+}

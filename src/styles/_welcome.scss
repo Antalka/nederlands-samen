@@ -1,0 +1,36 @@
+.welcome {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top left, #e7dfff, #faf9ff 55%, #fff0e5);
+}
+.welcome-card {
+  max-width: 490px;
+  width: 100%;
+  background: white;
+  border: 1px solid #eae3f9;
+  box-shadow: 0 20px 70px #6554b41c;
+  border-radius: 26px;
+  text-align: center;
+  padding: 38px;
+}
+.welcome-card .brand-icon {
+  margin: auto;
+}
+.welcome-flower {
+  font-size: 60px;
+  margin: 20px 0 10px;
+}
+.welcome-card p {
+  color: #878197;
+  line-height: 1.7;
+}
+.welcome form {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+.welcome-card small {
+  color: #a29bad;
+}
