@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Home as HomeIcon, Users, UserRound, ArrowRight } from 'lucide-react';
+import { BookOpen, Home as HomeIcon, Users, UserRound } from 'lucide-react';
 import { Home, topics } from './components/Home';
 import { Practice } from './components/Practice';
 import { GroupGame } from './components/GroupGame';
 import { getQuestions, getQuestionCount } from './services/questions';
 import { load, save } from './services/storage';
-import { signInAnonymously } from './services/auth';
+import { useAccount } from './features/auth/Account';
+import { useRoute } from './features/auth/route';
+import { Profile } from './features/auth/Profile';
 import type { Progress, PracticeMode, Topic, PublicQuestion, Attempt } from './types';
-type Page = 'home' | 'practice' | 'group';
+
 export default function App() {
-  const [progress, setProgress] = useState<Progress>(load);
-  const [draft, setDraft] = useState('');
-  const [page, setPage] = useState<Page>('home');
+  const account = useAccount();
+  const [progress, setProgress] = useState<Progress>(() => load(account.id, account.name));
+  const [page, setPage] = useRoute();
   const [mode, setMode] = useState<PracticeMode>('mixed');
   const [topic, setTopic] = useState<Topic>('general');
   const [session, setSession] = useState(0);
@@ -19,11 +21,9 @@ export default function App() {
   const [topicCounts, setTopicCounts] = useState<Partial<Record<Topic, number>>>({});
   const [questionsLoading, setQuestionsLoading] = useState(false);
   const [questionsError, setQuestionsError] = useState<string | null>(null);
-  const [authLoading, setAuthLoading] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [sessionReady, setSessionReady] = useState(false);
-  const [sessionError, setSessionError] = useState<string | null>(null);
-  useEffect(() => save(progress), [progress]);
+  const sessionReady = true;
+  useEffect(() => save(progress, account.id), [progress, account.id]);
+  useEffect(() => setProgress(p => ({ ...p, name: account.name })), [account.name]);
   useEffect(() => {
     if (!sessionReady || page !== 'home') return;
     let cancelled = false;
@@ -75,60 +75,6 @@ export default function App() {
     void fetchPracticeQuestions();
     return () => { cancelled = true; };
   }, [page, session, sessionReady, mode, topic]);
-  async function handleNicknameSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const nickname = draft.trim().slice(0, 32);
-
-    if (!nickname || authLoading) {
-      return;
-    }
-
-    setAuthLoading(true);
-    setAuthError(null);
-
-    try {
-      await signInAnonymously();
-
-      setProgress((previous) => ({
-        ...previous,
-        name: nickname,
-      }));
-    } catch (error) {
-      console.error('Anonymous authentication failed:', error);
-
-      setAuthError('Nu am putut realiza conectarea. Te rugăm să încerci din nou.');
-    } finally {
-      setAuthLoading(false);
-    }
-  }
-  useEffect(() => {
-    let cancelled = false;
-
-    async function initializeSession() {
-      try {
-        await signInAnonymously();
-
-        if (!cancelled) {
-          setSessionReady(true);
-        }
-      } catch (error) {
-        console.error('Session initialization failed:', error);
-
-        if (!cancelled) {
-          setSessionError(
-            'Nu am putut realiza conexiunea. Verifică internetul și încearcă din nou.',
-          );
-        }
-      }
-    }
-
-    initializeSession();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
   function start(m: PracticeMode, t?: Topic) {
     setMode(m);
     if (t) setTopic(t);
@@ -141,51 +87,6 @@ export default function App() {
   function onAttempt(a: Attempt) {
     setProgress((p) => ({ ...p, attempts: [...p.attempts, a] }));
   }
-  if (!sessionReady) {
-    return <div className="welcome"><div className="welcome-card" role="status">{sessionError ?? 'Se conectează...'}</div></div>;
-  }
-  if (!progress.name.trim())
-    return (
-      <div className="welcome">
-        <div className="welcome-card">
-          <div className="brand-icon">
-            NS<span>✦</span>
-          </div>
-          <div className="welcome-flower">🌷</div>
-          <span className="eyebrow">BINE AI VENIT</span>
-          <h1>
-            Welkom bij
-            <br />
-            Nederlands Samen!
-          </h1>
-          <p>Învățăm neerlandeza împreună, pas cu pas. Cum te numești?</p>
-          <form onSubmit={handleNicknameSubmit}>
-            <input
-              autoFocus
-              placeholder="Numele tău"
-              value={draft}
-              maxLength={32}
-              onChange={(e) => setDraft(e.target.value)}
-            />
-            <button className="btn primary" type="submit" disabled={!draft.trim() || authLoading}>
-              {authLoading ? (
-                'Se conectează...'
-              ) : (
-                <>
-                  Hai să începem <ArrowRight size={18} />
-                </>
-              )}
-            </button>
-            {authError && (
-              <p role="alert" style={{ color: '#c0392b' }}>
-                {authError}
-              </p>
-            )}
-          </form>
-          <small>Fără cont și fără parolă. Progresul rămâne în acest browser.</small>
-        </div>
-      </div>
-    );
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -218,7 +119,7 @@ export default function App() {
             <strong>{progress.name}</strong>
             <small>Continuă să înveți 💜</small>
           </div>
-          <button title="Schimbă numele" onClick={() => setProgress((p) => ({ ...p, name: '' }))}>
+          <button title="Profil" onClick={() => setPage('profile')}>
             ✎
           </button>
         </div>
@@ -226,9 +127,9 @@ export default function App() {
       <div className="main-wrap">
         <header className="topbar">
           <span>🇳🇱 Nederlands Samen</span>
-          <span className="user-chip">👋 {progress.name}</span>
+          <button className="user-chip" onClick={() => setPage('profile')}>👋 {progress.name}</button>
         </header>
-        {page === 'home' ? (
+        {page === 'profile' ? <Profile /> : page === 'home' ? (
           <Home progress={progress} topicCounts={topicCounts} onStart={start} onGroup={() => setPage('group')} />
         ) : page === 'practice' ? (
           questionsLoading ? (

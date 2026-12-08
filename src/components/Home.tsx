@@ -48,7 +48,7 @@ export const topics: {
   {
     id: 'translation',
     label: 'Traducere',
-    detail: 'Română → neerlandeză',
+    detail: 'Română → Olandeză',
     emoji: '🌍',
   },
   {
@@ -153,9 +153,7 @@ export function Home({ progress, onStart, onGroup, topicCounts }: Props) {
           <Users />
         </div>
         <div>
-          <h3>
-            Învățăm împreună!
-          </h3>
+          <h3>Învățăm împreună!</h3>
           <p>Creează o cameră sau alătură-te colegilor.</p>
         </div>
         <button className="btn ghost" onClick={onGroup}>
